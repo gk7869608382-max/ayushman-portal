@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayushman Portal - All India</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#222}
+header{background:#087b43;color:white;text-align:center;padding:25px 12px}
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0}
+.container{max-width:650px;margin:25px auto;padding:12px}
+.card{background:white;padding:22px;border-radius:13px;box-shadow:0 2px 12px #ccc}
+h2{color:#087b43;text-align:center}
+label{display:block;margin-top:14px;font-weight:bold}
+input,select{width:100%;padding:13px;margin-top:7px;border:1px solid #bbb;border-radius:7px;font-size:16px;background:white}
+button{width:100%;padding:14px;background:#087b43;color:white;border:0;border-radius:8px;font-size:17px;margin-top:20px}
+.note{background:#fff3cd;padding:13px;border-radius:8px;margin-top:20px;font-size:14px}
+#result{margin-top:18px;padding:12px;border-radius:8px;background:#eef7f0;display:none}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇮🇳 Ayushman Portal</h1>
+<p>All India Beneficiary Search Portal</p>
+<p>आयुष्मान भारत लाभार्थी खोज</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h2>लाभार्थी खोजें</h2>
+
+<label>राज्य / State चुनें</label>
+<select id="state">
+<option value="">राज्य चुनें</option>
+<option>Andhra Pradesh</option>
+<option>Arunachal Pradesh</option>
+<option>Assam</option>
+<option>Bihar</option>
+<option>Chhattisgarh</option>
+<option>Goa</option>
+<option>Gujarat</option>
+<option>Haryana</option>
+<option>Himachal Pradesh</option>
+<option>Jharkhand</option>
+<option>Karnataka</option>
+<option>Kerala</option>
+<option>Madhya Pradesh</option>
+<option>Maharashtra</option>
+<option>Manipur</option>
+<option>Meghalaya</option>
+<option>Mizoram</option>
+<option>Nagaland</option>
+<option>Odisha</option>
+<option>Punjab</option>
+<option>Rajasthan</option>
+<option>Sikkim</option>
+<option>Tamil Nadu</option>
+<option>Telangana</option>
+<option>Tripura</option>
+<option>Uttar Pradesh</option>
+<option>Uttarakhand</option>
+<option>West Bengal</option>
+<option>Andaman and Nicobar Islands</option>
+<option>Chandigarh</option>
+<option>Dadra and Nagar Haveli and Daman and Diu</option>
+<option>Delhi</option>
+<option>Jammu and Kashmir</option>
+<option>Ladakh</option>
+<option>Lakshadweep</option>
+<option>Puducherry</option>
+</select>
+
+<label>जिले का नाम</label>
+<input id="district" placeholder="जिले का नाम लिखें">
+
+<label>ब्लॉक / तहसील</label>
+<input id="block" placeholder="ब्लॉक या तहसील लिखें">
+
+<label>गाँव का नाम</label>
+<input id="village" placeholder="गाँव का नाम लिखें">
+
+<label>व्यक्ति का नाम</label>
+<input id="name" placeholder="व्यक्ति का पूरा नाम लिखें">
+
+<label>परिवार के मुखिया का नाम</label>
+<input id="family" placeholder="परिवार के मुखिया का नाम">
+
+<button onclick="searchData()">🔍 लाभार्थी खोजें</button>
+
+<div id="result"></div>
+
+<div class="note">
+<b>महत्वपूर्ण सूचना:</b><br>
+यह All India सर्च वेबसाइट का प्रारंभिक संस्करण है। वास्तविक लाभार्थियों की जानकारी दिखाने के लिए अधिकृत सरकारी API या डेटा कनेक्शन आवश्यक है। अभी कोई वास्तविक सरकारी रिकॉर्ड उपलब्ध नहीं है।
+</div>
+
+</div>
+</div>
+
+<footer>
+Ayushman Portal | All India
+</footer>
+
+<script>
+function searchData(){
+let state=document.getElementById("state").value;
+let district=document.getElementById("district").value.trim();
+let village=document.getElementById("village").value.trim();
+let name=document.getElementById("name").value.trim();
+let family=document.getElementById("family").value.trim();
+let result=document.getElementById("result");
+
+if(!state){
+alert("कृपया राज्य चुनें");
+return;
+}
+if(!district&&!village&&!name&&!family){
+alert("कृपया खोजने के लिए जानकारी भरें");
+return;
+}
+
+result.style.display="block";
+result.innerHTML="<b>आपकी खोज की जानकारी:</b><br><br>"+
+"राज्य: "+state+"<br>"+
+"जिला: "+(district||"नहीं भरा") +"<br>"+
+"गाँव: "+(village||"नहीं भरा")+"<br>"+
+"व्यक्ति: "+(name||"नहीं भरा")+"<br><br>"+
+"अभी सरकारी लाभार्थी डेटाबेस कनेक्ट नहीं है। इसलिए वास्तविक परिणाम उपलब्ध नहीं हैं।";
+}
+</script>
+
+</body>
+</html>
