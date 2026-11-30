@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayushman Portal - All India</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#222;
+}
+header{
+ background:#087b43;
+ color:white;
+ text-align:center;
+ padding:25px 12px;
+}
+.container{
+ max-width:700px;
+ margin:25px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:13px;
+ box-shadow:0 2px 12px #ccc;
+}
+h2{color:#087b43;text-align:center}
+label{
+ display:block;
+ margin-top:14px;
+ font-weight:bold;
+}
+input,select{
+ width:100%;
+ padding:13px;
+ margin-top:7px;
+ border:1px solid #bbb;
+ border-radius:7px;
+ font-size:16px;
+ background:white;
+}
+button{
+ width:100%;
+ padding:14px;
+ background:#087b43;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-size:17px;
+ margin-top:18px;
+}
+#result{
+ margin-top:18px;
+ padding:12px;
+ border-radius:8px;
+ background:#eef7f0;
+ display:none;
+ line-height:1.7;
+}
+.note{
+ background:#fff3cd;
+ padding:13px;
+ border-radius:8px;
+ margin-top:20px;
+ font-size:14px;
+ line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🇮🇳 Ayushman Portal</h1>
+<p>All India Beneficiary Search</p>
+<p>आयुष्मान भारत लाभार्थी खोज</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h2>लाभार्थी खोजें</h2>
+
+<label>राज्य चुनें</label>
+<select id="state">
+<option value="">राज्य चुनें</option>
+<option>Bihar</option>
+<option>Uttar Pradesh</option>
+<option>Delhi</option>
+<option>Jharkhand</option>
+<option>West Bengal</option>
+<option>Madhya Pradesh</option>
+<option>Rajasthan</option>
+<option>Maharashtra</option>
+<option>Punjab</option>
+<option>Haryana</option>
+<option>Gujarat</option>
+<option>Assam</option>
+<option>Odisha</option>
+<option>Kerala</option>
+<option>Karnataka</option>
+<option>Tamil Nadu</option>
+<option>Telangana</option>
+<option>Andhra Pradesh</option>
+<option>Chhattisgarh</option>
+<option>Uttarakhand</option>
+<option>Himachal Pradesh</option>
+<option>Goa</option>
+<option>Sikkim</option>
+<option>Tripura</option>
+<option>Manipur</option>
+<option>Meghalaya</option>
+<option>Mizoram</option>
+<option>Nagaland</option>
+<option>Arunachal Pradesh</option>
+<option>Chandigarh</option>
+<option>Jammu and Kashmir</option>
+<option>Ladakh</option>
+<option>Puducherry</option>
+<option>Lakshadweep</option>
+<option>Andaman and Nicobar Islands</option>
+<option>Dadra and Nagar Haveli and Daman and Diu</option>
+</select>
+
+<label>जिला</label>
+<input id="district" placeholder="जिले का नाम">
+
+<label>ब्लॉक / तहसील</label>
+<input id="block" placeholder="ब्लॉक का नाम">
+
+<label>गाँव</label>
+<input id="village" placeholder="गाँव का नाम">
+
+<label>व्यक्ति का नाम</label>
+<input id="name" placeholder="व्यक्ति का नाम">
+
+<label>परिवार के मुखिया का नाम</label>
+<input id="family" placeholder="मुखिया का नाम">
+
+<label>Excel Database अपलोड करें</label>
+<input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
+
+<p id="fileStatus">अभी कोई फाइल अपलोड नहीं है।</p>
+
+<button type="button" onclick="searchData()">
+🔍 लाभार्थी खोजें
+</button>
+
+<div id="result"></div>
+
+<div class="note">
+<b>महत्वपूर्ण सूचना:</b><br>
+यह वेबसाइट अपलोड की गई Excel या CSV सूची में खोज करती है।
+अभी कोई सरकारी डेटाबेस कनेक्ट नहीं है।
+वास्तविक सरकारी रिकॉर्ड के लिए अधिकृत API या डेटा आवश्यक है।
+</div>
+
+</div>
+</div>
+
+<footer style="text-align:center;padding:20px;color:#666">
+Ayushman Portal | All India
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="database.js"></script>
+
+<script>
+const fileInput = document.getElementById("excelFile");
+const statusText = document.getElementById("fileStatus");
+const result = document.getElementById("result");
+
+fileInput.addEventListener("change", async function(){
+
+ const file = this.files[0];
+
+ if(!file) return;
+
+ try {
+   const count = await AyushmanDB.loadFile(file);
+   statusText.textContent =
+     "सफलतापूर्वक " + count + " रिकॉर्ड लोड हुए।";
+ } catch(error) {
+   statusText.textContent = error.message;
+ }
+
+});
+
+function searchData(){
+
+ const criteria = {
+  state: document.getElementById("state").value,
+  district: document.getElementById("district").value,
+  block: document.getElementById("block").value,
+  village: document.getElementById("village").value,
+  name: document.getElementById("name").value,
+  family: document.getElementById("family").value
+ };
+
+ if(!Object.values(criteria).some(v => v.trim())){
+  alert("कृपया खोजने की जानकारी भरें");
+  return;
+ }
+
+ if(typeof AyushmanDB === "undefined"){
+  alert("Database फाइल लोड नहीं हुई।");
+  return;
+ }
+
+ const records = AyushmanDB.search(criteria);
+
+ result.style.display = "block";
+ result.replaceChildren();
+
+ const heading = document.createElement("h3");
+ heading.textContent = "खोज के परिणाम: " + records.length;
+ result.appendChild(heading);
+
+ if(records.length === 0){
+  const p = document.createElement("p");
+  p.textContent = "कोई रिकॉर्ड नहीं मिला। कृपया Excel फाइल अपलोड करें।";
+  result.appendChild(p);
+  return;
+ }
+
+ records.forEach(record => {
+  const item = document.createElement("div");
+  item.style.borderBottom = "1px solid #ccc";
+  item.style.padding = "10px 0";
+
+  [
+   ["नाम",record.name],
+   ["परिवार",record.family],
+   ["राज्य",record.state],
+   ["जिला",record.district],
+   ["ब्लॉक",record.block],
+   ["गाँव",record.village]
+  ].forEach(([label,value]) => {
+   const p = document.createElement("p");
+   p.textContent = label + ": " + (value || "-");
+   item.appendChild(p);
+  });
+
+  result.appendChild(item);
+ });
+}
+</script>
+
+</body>
+  </html>
+  
